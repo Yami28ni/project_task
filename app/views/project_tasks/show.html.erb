@@ -1,0 +1,7 @@
+<h3><%= @task.title %>(<%= @task.status%)</h3>
+<h4>Comments</h4>
+<%= render @task.comments %>
+<%= form_with model:[@task,Comment.new] do |f| %>
+    <%= f.text_area :body %>
+    <%= f.submit "Add" %>
+<% end %>

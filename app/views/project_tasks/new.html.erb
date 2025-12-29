@@ -1,0 +1,30 @@
+<h1>New Task for <%= @project.title %></h1>
+
+<%= form_with model: [@project, @task] do |f| %>
+
+  <div>
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div><br>
+
+  <div>
+    <%= f.label :status %>
+    <%= f.select :status, ProjectTask.statuses.keys %>
+  </div><br>
+  <div>
+  <%= f.label :user_id, "Assign User" %><br>
+  <%= f.select :user_id,
+        options_for_select(@users.map { |u| [u.name, u.id] }),
+        { include_blank: "Select User" } %>
+  </div><br>
+  <div>
+  <%= f.label :image %>
+  <%= f.file_field :image, multiple: true,accept: "image/*" %>
+  <%= f.label :description %><br>
+  <%= f.rich_text_area :description %>
+  </div><br>
+  
+  <%= f.submit "Create Task" %>
+
+<% end %>
+

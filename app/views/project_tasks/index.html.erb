@@ -1,0 +1,41 @@
+<h1>All Tasks with Projects</h1>
+
+<% if @tasks.any? %>
+  <ul>
+    <% @tasks.each do |task| %>
+      <li>
+        <strong>Task:</strong> <%= task.title %><br>
+        <strong>Project:</strong> <%= task.project.title %><br>
+
+        <strong>Assigned to:</strong>
+        
+        <%= task.users.present? ? task.users.pluck(:name).join(", ") : "No users assigned" %>
+
+
+        <br><br>
+        <% if task.image.attached? %>
+          <% task.image.each do |image| %>
+            <div class="image-wrapper">  
+              <%= image_tag image, class: "thumbnail" %>
+              <div class="image-modal">
+                <span class="close">&times;</span>
+                <%= image_tag image, class: "modal-image" %>
+              </div>
+            </div>
+        <% end%>  
+        <% else %>
+          <p>No images uploaded</p>
+        <% end %>
+        
+        <br>
+        <%= form_with model: task, url: project_task_path(task), method: :patch, local: true do |f| %>
+          <%= f.select :user_id, options_for_select([["Select User", ""]] + @users.map { |u| [u.name, u.id] }, task.user_ids), {}, { class: "form-select" } %>
+          <%= f.submit "Assign User" %>
+        <% end %>
+      </li>
+      <hr>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No tasks created yet.</p>
+<% end %>
